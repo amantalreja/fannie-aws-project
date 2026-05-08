@@ -1,0 +1,34 @@
+flowchart LR
+    A[React Frontend<br/>localhost or deployed UI] --> B[API Gateway<br/>CollateralRiskApi]
+
+    B --> C[ScenariosApiLambda<br/>GET /scenarios]
+    B --> D[UploadInitLambda<br/>POST /uploads/init]
+    B --> E[UploadFileLambda<br/>PUT /uploads/{job_id}/file]
+    B --> F[StartJobLambda<br/>POST /jobs/{job_id}/start]
+    B --> G[JobsApiLambda<br/>GET /jobs and job detail endpoints]
+
+    D --> H[(RiskJobTable)]
+    E --> H
+    E --> I[(InputDataBucket)]
+    F --> H
+    F --> J[[RiskProcessingQueue]]
+    J --> K[CollateralWorkerLambda]
+
+    K --> I
+    K --> L[(OutputAnalyticsBucket)]
+    K --> H
+    K --> M[(ResultIndexTable)]
+    K --> N[(Glue Data Catalog<br/>RawCollateralGlueTable)]
+    K --> O[ProcessedResultsCrawler]
+
+    O --> L
+    G --> H
+    G --> M
+    G --> L
+
+    P[CloudWatch Logs] <-- C
+    P <-- D
+    P <-- E
+    P <-- F
+    P <-- G
+    P <-- K

@@ -1,58 +1,120 @@
+# Simplified Property Risk Aggregator
 
-# Welcome to your CDK Python project!
+This repository is now oriented around a native AWS deployment path only. The React frontend talks to API Gateway, the API Lambdas create and track jobs in DynamoDB, SQS carries the async work, the worker Lambda processes the uploaded CSV from S3, and Glue provides schema/catalog support.
 
-This is a blank project for CDK development with Python.
+## Current scoring behavior
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+The worker logic is intentionally simple and remains row-based.
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
+For each row in the uploaded CSV:
+- calculate `ltv = loan_amount / appraised_value * 100`
+- compute a basic `risk_score`
+- flag `High Risk` when `ltv > 80` and `fico < 650`
 
-To manually create a virtualenv on MacOS and Linux:
+## Expected CSV columns
 
-```
-$ python3 -m venv .venv
-```
+- `property_id`
+- `address_state`
+- `property_type`
+- `appraised_value`
+- `loan_amount`
+- `fico`
 
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
+## Deploy the AWS backend
 
-```
-$ source .venv/bin/activate
-```
+From the repo root:
 
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
-```
-
-Once the virtualenv is activated, you can install the required dependencies.
-
-```
-$ pip install -r requirements.txt
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+cdk synth
+cdk deploy
 ```
 
-At this point you can now synthesize the CloudFormation template for this code.
+Capture the `ApiUrl` stack output after deploy.
 
+## Run the frontend against API Gateway
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
 ```
-$ cdk synth
+
+Set `VITE_API_BASE_URL` in `frontend/.env` to the deployed `ApiUrl`, then run:
+
+```bash
+npm run dev
 ```
 
-To add additional dependencies, for example other CDK libraries, just add
-them to your `requirements.txt` file and rerun the `python -m pip install -r requirements.txt`
-command.
+The frontend runs at:
 
-## Useful commands
+```text
+http://localhost:4173
+```
 
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
+## Generate a sample upload file
 
-Enjoy!
+Generate a 50-row sample CSV:
+
+```bash
+python3 generate_sample_tape.py
+```
+
+This creates:
+
+- `sample_data/sample_property_tape.csv`
+
+Upload that file through the React UI after the backend is deployed.
+
+## API contract used by the frontend
+
+- `GET /scenarios`
+- `POST /uploads/init`
+- `POST /jobs/{job_id}/start`
+- `GET /jobs`
+- `GET /jobs/{job_id}`
+- `GET /jobs/{job_id}/summary`
+- `GET /jobs/{job_id}/results`
+
+## Observability and job tracking
+
+The worker Lambda now emits structured JSON logs to CloudWatch for major milestones such as:
+- `job_started`
+- `schema_loaded`
+- `input_loaded`
+- `processing_row`
+- `outputs_written`
+- `crawler_invoked`
+- `job_completed`
+- `job_failed`
+
+The `RiskJobTable` tracks the job lifecycle with explicit states and timestamps:
+- `QUEUED` with `queued_at`
+- `PROCESSING` with `processing_started_at`
+- `COMPLETED` with `completed_at`
+- `FAILED` with `failed_at`
+
+## Validation
+
+Backend tests:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+Frontend tests:
+
+```bash
+cd frontend
+npm test
+```
+
+Frontend build:
+
+```bash
+cd frontend
+npm run build
+```

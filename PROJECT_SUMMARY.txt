@@ -1,0 +1,291 @@
+Simplified Property Risk Aggregator Summary
+Date: 2026-05-06
+
+1. Project purpose
+
+This project is an AWS-native internal analytics tool for uploading a property tape, running simple collateral risk scoring, and reviewing job status and results in a React frontend.
+
+The scoring model is intentionally simple. The architecture is the interesting part:
+- React frontend for job creation and result viewing
+- API Gateway as the frontend-facing API layer
+- Lambda for upload handling, job start, job reads, and worker execution
+- DynamoDB for job state and result index rows
+- S3 for raw input files and processed output artifacts
+- SQS for async worker dispatch
+- Glue for raw schema definition and processed-output crawling
+- CloudWatch for operational visibility
+
+2. Current business logic
+
+The math in `lambda_code/worker_handler.py` remains simple and row-based.
+
+For each record:
+- calculate `ltv = loan_amount / appraised_value * 100`
+- add risk-score points for higher LTV
+- add risk-score points for lower FICO
+- classify:
+  - `High Risk` if `ltv > 80` and `fico < 650`
+  - `Elevated` if only one threshold is concerning
+  - `Normal` otherwise
+
+Per-row outputs:
+- `ltv`
+- `risk_score`
+- `risk_flag`
+- `driver_reason`
+- `estimated_equity`
+
+Portfolio outputs:
+- total records
+- total loan amount
+- total appraised value
+- average risk score
+- high risk count
+- counts by risk flag
+- rollups by state
+- rollups by property type
+- top high-risk properties
+
+3. Architecture overview
+
+The frontend now talks only to API Gateway. It does not upload directly to S3 anymore. That change was made specifically to avoid browser-to-S3 upload friction and to keep the observable control path inside the Python backend.
+
+Main AWS resources:
+- `InputDataBucket`
+- `OutputAnalyticsBucket`
+- `RiskJobTable`
+- `ResultIndexTable`
+- `RiskProcessingQueue`
+- `RiskProcessingDlq`
+- `AnalyticsGlueDatabase`
+- `RawCollateralGlueTable`
+- `ProcessedResultsCrawler`
+- `UploadInitLambda`
+- `UploadFileLambda`
+- `StartJobLambda`
+- `JobsApiLambda`
+- `ScenariosApiLambda`
+- `CollateralWorkerLambda`
+- API Gateway `CollateralRiskApi`
+
+4. Mermaid architecture
+
+The Mermaid diagram code now lives separately in:
+- `ARCHITECTURE_DIAGRAM.mmd`
+
+That file is meant to be the compact visual companion to this summary. The summary itself stays focused on the deeper explanation of why each component exists and how the data moves through the system.
+
+5. Data flow, step by step
+
+This is the current real flow:
+
+1. Frontend loads scenarios
+- React calls `GET /scenarios`
+- `ScenariosApiLambda` returns the baseline scenario metadata
+
+2. Frontend initializes a job
+- React calls `POST /uploads/init`
+- `UploadInitLambda` creates a `RiskJobTable` row with:
+  - `job_id`
+  - `scenario_id`
+  - `status = UPLOAD_PENDING`
+  - `input_bucket`
+  - `input_key`
+  - `file_name`
+  - `created_at`
+  - `updated_at`
+- Lambda returns the `job_id` and an API Gateway upload URL
+
+3. Frontend uploads the CSV through the Python backend
+- React sends the file body to `PUT /uploads/{job_id}/file`
+- `UploadFileLambda` writes the file into `InputDataBucket`
+- `UploadFileLambda` verifies the object with `HeadObject`
+- it updates the job to:
+  - `status = UPLOADED`
+  - `uploaded_at`
+  - `upload_size`
+  - `upload_etag`
+
+4. Frontend starts processing
+- React calls `POST /jobs/{job_id}/start`
+- `StartJobLambda` verifies the object exists in S3
+- it sends one message to `RiskProcessingQueue`
+- it updates the job to:
+  - `status = QUEUED`
+  - `queued_at`
+
+5. Worker processes the file asynchronously
+- `CollateralWorkerLambda` is triggered by SQS
+- it updates the job to:
+  - `status = PROCESSING`
+  - `processing_started_at`
+- it loads the expected schema from Glue
+- it reads the CSV from `InputDataBucket`
+- it parses rows and calculates row-level metrics
+- it writes:
+  - `processed/{job_id}/detail.csv` to `OutputAnalyticsBucket`
+  - `processed/{job_id}/summary.json` to `OutputAnalyticsBucket`
+- it writes per-row drilldown items to `ResultIndexTable`
+- it starts the Glue crawler for processed results
+- it updates the job to:
+  - `status = COMPLETED`
+  - `completed_at`
+  - output keys
+  - `summary_excerpt`
+
+6. Frontend polls for status and reads outputs
+- React polls:
+  - `GET /jobs`
+  - `GET /jobs/{job_id}`
+  - `GET /jobs/{job_id}/summary`
+  - `GET /jobs/{job_id}/results`
+- `JobsApiLambda` reads from:
+  - `RiskJobTable`
+  - `ResultIndexTable`
+  - S3 output artifacts
+
+7. Failure path
+- if worker execution fails, the worker updates:
+  - `status = FAILED`
+  - `failed_at`
+  - `failure_reason`
+- if queue retries are exhausted, the message lands in the DLQ
+
+6. Example run
+
+Example input row:
+
+- `property_id = PROP-0004`
+- `address_state = CA`
+- `property_type = condo`
+- `appraised_value = 697321`
+- `loan_amount = 385116.45`
+- `fico = 628`
+
+Example lifecycle:
+
+1. React creates job `job-abc123`
+2. `RiskJobTable` row is inserted with `UPLOAD_PENDING`
+3. file is uploaded to:
+   - `s3://<input-bucket>/uploads/job-abc123/sample_property_tape.csv`
+4. job becomes `UPLOADED`
+5. user clicks Start Analysis
+6. job becomes `QUEUED`
+7. worker starts and job becomes `PROCESSING`
+8. worker computes:
+   - `ltv = 55.23`
+   - FICO is below 650
+   - risk classification becomes `Elevated`
+9. worker writes:
+   - `s3://<output-bucket>/processed/job-abc123/detail.csv`
+   - `s3://<output-bucket>/processed/job-abc123/summary.json`
+10. job becomes `COMPLETED`
+11. frontend reads summary and drilldown rows
+
+Example summary excerpt stored back on the job:
+- `total_records`
+- `average_risk_score`
+- `high_risk_count`
+- `counts_by_risk_flag`
+
+7. Observability
+
+CloudWatch logging is structured in the worker. Important events include:
+- `job_started`
+- `schema_loaded`
+- `input_loaded`
+- `processing_row`
+- `outputs_written`
+- `crawler_invoked`
+- `job_completed`
+- `job_failed`
+
+Example log shapes:
+- `{"event": "job_started", "job_id": "job-abc123", "input_key": "..."}`
+- `{"event": "processing_row", "job_id": "job-abc123", "property_id": "PROP-0004", "ltv": 55.23, "risk_flag": "Elevated"}`
+- `{"event": "job_completed", "job_id": "job-abc123", "total_rows": 50, "high_risk_count": 8}`
+
+There is also a local AWS inspection helper:
+- `inspect_job_run.py`
+
+Useful commands:
+- `python inspect_job_run.py --stack-name FannieAwsProjectStack --region us-east-1`
+- `python inspect_job_run.py --stack-name FannieAwsProjectStack --region us-east-1 --job-id <job_id>`
+
+That script prints:
+- recent jobs from DynamoDB
+- recent CloudWatch log lines for the API and worker Lambdas
+
+8. DynamoDB model
+
+`RiskJobTable`:
+- one item per job
+- stores lifecycle state and artifact pointers
+
+Important statuses:
+- `UPLOAD_PENDING`
+- `UPLOADED`
+- `QUEUED`
+- `PROCESSING`
+- `COMPLETED`
+- `FAILED`
+
+Important timestamps:
+- `created_at`
+- `updated_at`
+- `uploaded_at`
+- `queued_at`
+- `processing_started_at`
+- `completed_at`
+- `failed_at`
+
+`ResultIndexTable`:
+- partition key: `job_id`
+- sort key: `result_id`
+- stores property-level drilldown rows for the frontend
+
+9. Files that matter most
+
+Infrastructure:
+- `fannie_aws_project/fannie_aws_project_stack.py`
+
+API Lambdas:
+- `lambda_code/api_scenarios_handler.py`
+- `lambda_code/api_upload_init_handler.py`
+- `lambda_code/api_upload_file_handler.py`
+- `lambda_code/api_start_job_handler.py`
+- `lambda_code/api_jobs_handler.py`
+
+Worker:
+- `lambda_code/worker_handler.py`
+
+Frontend:
+- `frontend/src/App.jsx`
+- `frontend/src/api.js`
+- `frontend/src/defaultSampleCsv.js`
+
+Debugging:
+- `inspect_job_run.py`
+
+Sample data:
+- `generate_sample_tape.py`
+- `sample_data/sample_property_tape.csv`
+
+10. Current state of the project
+
+Strengths:
+- clean frontend-to-API-to-worker separation
+- async processing through SQS
+- understandable DynamoDB lifecycle model
+- observable CloudWatch worker events
+- Glue is used for schema definition and output crawling
+
+Current issue to keep in mind:
+- the deployed stack must be kept in sync with the latest code changes
+- older failed jobs may still sit in `UPLOAD_PENDING` from earlier upload-path issues
+
+11. Practical explanation
+
+A short way to explain the system is:
+
+"The React frontend creates a job through API Gateway, uploads the CSV through a Python Lambda, then another Lambda queues work to SQS. The worker Lambda reads the file from S3, validates it against Glue schema, scores each row, stores the outputs in S3 and DynamoDB, and the frontend polls the job state until the results are ready."
