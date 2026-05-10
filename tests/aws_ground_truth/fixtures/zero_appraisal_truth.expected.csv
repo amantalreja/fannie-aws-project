@@ -1,0 +1,4 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+ZERO-0001,AZ,single_family,0.0,125000.0,780,0.0,0,Normal,Within simple thresholds,0.0
+ZERO-0002,AZ,condo,0.0,0.0,640,0.0,45,Elevated,Low FICO,0.0
+ZERO-0003,NM,townhome,0.0,50000.0,590,0.0,55,Elevated,Low FICO,0.0

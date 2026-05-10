@@ -1,0 +1,6 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+CONDO-0001,FL,condo,500000,250000,780
+CONDO-0002,FL,condo,500000,405000,660
+CONDO-0003,FL,condo,500000,455000,640
+CONDO-0004,FL,condo,500000,350000,720
+CONDO-0005,FL,condo,500000,300000,610

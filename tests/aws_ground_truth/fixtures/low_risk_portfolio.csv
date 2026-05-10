@@ -1,0 +1,5 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+LOW-0001,IA,single_family,250000,125000,810
+LOW-0002,NE,townhome,310000,186000,760
+LOW-0003,UT,condo,400000,240000,750
+LOW-0004,NC,single_family,375000,225000,820

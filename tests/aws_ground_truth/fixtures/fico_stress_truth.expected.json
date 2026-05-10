@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 8,
+    "total_loan_amount": 1440000.0,
+    "total_appraised_value": 2400000.0,
+    "average_risk_score": 26.88,
+    "high_risk_count": 0,
+    "counts_by_risk_flag": {
+      "Elevated": 3,
+      "Normal": 5
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "MI",
+        "count": 8,
+        "total_loan_amount": 1440000.0,
+        "average_risk_score": 26.88
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "single_family",
+        "count": 8,
+        "total_loan_amount": 1440000.0,
+        "average_risk_score": 26.88
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "FICO-0599",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 55,
+        "risk_flag": "Elevated",
+        "ltv": 60.0,
+        "fico": 599
+      },
+      {
+        "property_id": "FICO-0600",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 45,
+        "risk_flag": "Elevated",
+        "ltv": 60.0,
+        "fico": 600
+      },
+      {
+        "property_id": "FICO-0649",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 45,
+        "risk_flag": "Elevated",
+        "ltv": 60.0,
+        "fico": 649
+      },
+      {
+        "property_id": "FICO-0650",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 25,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 650
+      },
+      {
+        "property_id": "FICO-0699",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 25,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 699
+      },
+      {
+        "property_id": "FICO-0700",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 10,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 700
+      },
+      {
+        "property_id": "FICO-0749",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 10,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 749
+      },
+      {
+        "property_id": "FICO-0750",
+        "address_state": "MI",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 750
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#FICO-0599",
+      "property_id": "FICO-0599",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 599,
+      "ltv": 60.0,
+      "risk_score": 55,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000002#FICO-0600",
+      "property_id": "FICO-0600",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 600,
+      "ltv": 60.0,
+      "risk_score": 45,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000003#FICO-0649",
+      "property_id": "FICO-0649",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 649,
+      "ltv": 60.0,
+      "risk_score": 45,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000004#FICO-0650",
+      "property_id": "FICO-0650",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 650,
+      "ltv": 60.0,
+      "risk_score": 25,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000005#FICO-0699",
+      "property_id": "FICO-0699",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 699,
+      "ltv": 60.0,
+      "risk_score": 25,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000006#FICO-0700",
+      "property_id": "FICO-0700",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 700,
+      "ltv": 60.0,
+      "risk_score": 10,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000007#FICO-0749",
+      "property_id": "FICO-0749",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 749,
+      "ltv": 60.0,
+      "risk_score": 10,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 120000.0
+    },
+    {
+      "result_id": "000008#FICO-0750",
+      "property_id": "FICO-0750",
+      "address_state": "MI",
+      "property_type": "single_family",
+      "loan_amount": 180000.0,
+      "appraised_value": 300000.0,
+      "fico": 750,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 120000.0
+    }
+  ]
+}

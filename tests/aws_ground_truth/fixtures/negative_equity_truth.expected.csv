@@ -1,0 +1,5 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+NEG-0001,NV,single_family,300000.0,330000.0,700,110.0,90,Elevated,High LTV,0.0
+NEG-0002,NV,townhome,250000.0,275000.0,630,110.0,125,High Risk,High LTV and low FICO,0.0
+NEG-0003,IL,condo,200000.0,210000.0,760,105.0,80,Elevated,High LTV,0.0
+NEG-0004,IL,multi_family,600000.0,660000.0,590,110.0,135,High Risk,High LTV and low FICO,0.0

@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 3,
+    "total_loan_amount": 175000.0,
+    "total_appraised_value": 0.0,
+    "average_risk_score": 33.33,
+    "high_risk_count": 0,
+    "counts_by_risk_flag": {
+      "Normal": 1,
+      "Elevated": 2
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "NM",
+        "count": 1,
+        "total_loan_amount": 50000.0,
+        "average_risk_score": 55.0
+      },
+      {
+        "address_state": "AZ",
+        "count": 2,
+        "total_loan_amount": 125000.0,
+        "average_risk_score": 22.5
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "townhome",
+        "count": 1,
+        "total_loan_amount": 50000.0,
+        "average_risk_score": 55.0
+      },
+      {
+        "property_type": "condo",
+        "count": 1,
+        "total_loan_amount": 0.0,
+        "average_risk_score": 45.0
+      },
+      {
+        "property_type": "single_family",
+        "count": 1,
+        "total_loan_amount": 125000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "ZERO-0003",
+        "address_state": "NM",
+        "property_type": "townhome",
+        "risk_score": 55,
+        "risk_flag": "Elevated",
+        "ltv": 0.0,
+        "fico": 590
+      },
+      {
+        "property_id": "ZERO-0002",
+        "address_state": "AZ",
+        "property_type": "condo",
+        "risk_score": 45,
+        "risk_flag": "Elevated",
+        "ltv": 0.0,
+        "fico": 640
+      },
+      {
+        "property_id": "ZERO-0001",
+        "address_state": "AZ",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 0.0,
+        "fico": 780
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#ZERO-0001",
+      "property_id": "ZERO-0001",
+      "address_state": "AZ",
+      "property_type": "single_family",
+      "loan_amount": 125000.0,
+      "appraised_value": 0.0,
+      "fico": 780,
+      "ltv": 0.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 0.0
+    },
+    {
+      "result_id": "000002#ZERO-0002",
+      "property_id": "ZERO-0002",
+      "address_state": "AZ",
+      "property_type": "condo",
+      "loan_amount": 0.0,
+      "appraised_value": 0.0,
+      "fico": 640,
+      "ltv": 0.0,
+      "risk_score": 45,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 0.0
+    },
+    {
+      "result_id": "000003#ZERO-0003",
+      "property_id": "ZERO-0003",
+      "address_state": "NM",
+      "property_type": "townhome",
+      "loan_amount": 50000.0,
+      "appraised_value": 0.0,
+      "fico": 590,
+      "ltv": 0.0,
+      "risk_score": 55,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 0.0
+    }
+  ]
+}

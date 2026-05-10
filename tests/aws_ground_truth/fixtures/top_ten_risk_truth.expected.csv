@@ -1,0 +1,13 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+TOP-0001,CA,multi_family,100000.0,95000.0,580,95.0,135,High Risk,High LTV and low FICO,5000.0
+TOP-0002,CA,multi_family,100000.0,91000.0,599,91.0,135,High Risk,High LTV and low FICO,9000.0
+TOP-0003,NV,condo,100000.0,89000.0,610,89.0,110,High Risk,High LTV and low FICO,11000.0
+TOP-0004,NV,condo,100000.0,85000.0,640,85.0,110,High Risk,High LTV and low FICO,15000.0
+TOP-0005,AZ,single_family,100000.0,81000.0,620,81.0,110,High Risk,High LTV and low FICO,19000.0
+TOP-0006,AZ,single_family,100000.0,82000.0,660,82.0,90,Elevated,High LTV,18000.0
+TOP-0007,TX,townhome,100000.0,75000.0,590,75.0,95,Elevated,Low FICO,25000.0
+TOP-0008,TX,townhome,100000.0,70000.0,649,70.0,65,Elevated,Low FICO,30000.0
+TOP-0009,FL,condo,100000.0,65000.0,620,65.0,65,Elevated,Low FICO,35000.0
+TOP-0010,FL,condo,100000.0,60000.0,599,60.0,55,Elevated,Low FICO,40000.0
+TOP-0011,GA,single_family,100000.0,55000.0,700,55.0,10,Normal,Within simple thresholds,45000.0
+TOP-0012,GA,single_family,100000.0,50000.0,760,50.0,0,Normal,Within simple thresholds,50000.0

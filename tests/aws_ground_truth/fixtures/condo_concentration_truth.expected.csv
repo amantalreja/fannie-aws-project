@@ -1,0 +1,6 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+CONDO-0001,FL,condo,500000.0,250000.0,780,50.0,0,Normal,Within simple thresholds,250000.0
+CONDO-0002,FL,condo,500000.0,405000.0,660,81.0,90,Elevated,High LTV,95000.0
+CONDO-0003,FL,condo,500000.0,455000.0,640,91.0,125,High Risk,High LTV and low FICO,45000.0
+CONDO-0004,FL,condo,500000.0,350000.0,720,70.0,30,Normal,Within simple thresholds,150000.0
+CONDO-0005,FL,condo,500000.0,300000.0,610,60.0,45,Elevated,Low FICO,200000.0

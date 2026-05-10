@@ -1,0 +1,6 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+REG-0001,NY,condo,600000,360000,780
+REG-0002,TX,single_family,450000,337500,710
+REG-0003,GA,townhome,300000,255000,640
+REG-0004,CA,multi_family,1200000,1020000,700
+REG-0005,OH,single_family,220000,110000,590

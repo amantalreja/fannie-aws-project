@@ -1,0 +1,9 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+FICO-0599,MI,single_family,300000.0,180000.0,599,60.0,55,Elevated,Low FICO,120000.0
+FICO-0600,MI,single_family,300000.0,180000.0,600,60.0,45,Elevated,Low FICO,120000.0
+FICO-0649,MI,single_family,300000.0,180000.0,649,60.0,45,Elevated,Low FICO,120000.0
+FICO-0650,MI,single_family,300000.0,180000.0,650,60.0,25,Normal,Within simple thresholds,120000.0
+FICO-0699,MI,single_family,300000.0,180000.0,699,60.0,25,Normal,Within simple thresholds,120000.0
+FICO-0700,MI,single_family,300000.0,180000.0,700,60.0,10,Normal,Within simple thresholds,120000.0
+FICO-0749,MI,single_family,300000.0,180000.0,749,60.0,10,Normal,Within simple thresholds,120000.0
+FICO-0750,MI,single_family,300000.0,180000.0,750,60.0,0,Normal,Within simple thresholds,120000.0

@@ -1,0 +1,7 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+ROLL-0001,OR,single_family,400000,240000,760
+ROLL-0002,OR,townhome,400000,340000,640
+ROLL-0003,ID,single_family,350000,210000,780
+ROLL-0004,ID,condo,350000,315000,650
+ROLL-0005,MT,multi_family,500000,455000,620
+ROLL-0006,MT,single_family,500000,250000,700

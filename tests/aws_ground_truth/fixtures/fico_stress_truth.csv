@@ -1,0 +1,9 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+FICO-0599,MI,single_family,300000,180000,599
+FICO-0600,MI,single_family,300000,180000,600
+FICO-0649,MI,single_family,300000,180000,649
+FICO-0650,MI,single_family,300000,180000,650
+FICO-0699,MI,single_family,300000,180000,699
+FICO-0700,MI,single_family,300000,180000,700
+FICO-0749,MI,single_family,300000,180000,749
+FICO-0750,MI,single_family,300000,180000,750

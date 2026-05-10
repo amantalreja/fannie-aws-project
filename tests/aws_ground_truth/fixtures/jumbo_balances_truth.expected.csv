@@ -1,0 +1,5 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+JUMBO-0001,CA,single_family,2500000.0,1500000.0,790,60.0,0,Normal,Within simple thresholds,1000000.0
+JUMBO-0002,NY,multi_family,5000000.0,4250000.0,640,85.0,110,High Risk,High LTV and low FICO,750000.0
+JUMBO-0003,WA,condo,1800000.0,1620000.0,720,90.0,75,Elevated,High LTV,180000.0
+JUMBO-0004,MA,townhome,1400000.0,700000.0,660,50.0,25,Normal,Within simple thresholds,700000.0

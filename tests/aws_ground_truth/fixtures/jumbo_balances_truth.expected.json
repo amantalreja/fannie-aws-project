@@ -1,0 +1,164 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 4,
+    "total_loan_amount": 8070000.0,
+    "total_appraised_value": 10700000.0,
+    "average_risk_score": 52.5,
+    "high_risk_count": 1,
+    "counts_by_risk_flag": {
+      "Normal": 2,
+      "High Risk": 1,
+      "Elevated": 1
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "NY",
+        "count": 1,
+        "total_loan_amount": 4250000.0,
+        "average_risk_score": 110.0
+      },
+      {
+        "address_state": "WA",
+        "count": 1,
+        "total_loan_amount": 1620000.0,
+        "average_risk_score": 75.0
+      },
+      {
+        "address_state": "MA",
+        "count": 1,
+        "total_loan_amount": 700000.0,
+        "average_risk_score": 25.0
+      },
+      {
+        "address_state": "CA",
+        "count": 1,
+        "total_loan_amount": 1500000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "multi_family",
+        "count": 1,
+        "total_loan_amount": 4250000.0,
+        "average_risk_score": 110.0
+      },
+      {
+        "property_type": "condo",
+        "count": 1,
+        "total_loan_amount": 1620000.0,
+        "average_risk_score": 75.0
+      },
+      {
+        "property_type": "townhome",
+        "count": 1,
+        "total_loan_amount": 700000.0,
+        "average_risk_score": 25.0
+      },
+      {
+        "property_type": "single_family",
+        "count": 1,
+        "total_loan_amount": 1500000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "JUMBO-0002",
+        "address_state": "NY",
+        "property_type": "multi_family",
+        "risk_score": 110,
+        "risk_flag": "High Risk",
+        "ltv": 85.0,
+        "fico": 640
+      },
+      {
+        "property_id": "JUMBO-0003",
+        "address_state": "WA",
+        "property_type": "condo",
+        "risk_score": 75,
+        "risk_flag": "Elevated",
+        "ltv": 90.0,
+        "fico": 720
+      },
+      {
+        "property_id": "JUMBO-0004",
+        "address_state": "MA",
+        "property_type": "townhome",
+        "risk_score": 25,
+        "risk_flag": "Normal",
+        "ltv": 50.0,
+        "fico": 660
+      },
+      {
+        "property_id": "JUMBO-0001",
+        "address_state": "CA",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 790
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#JUMBO-0001",
+      "property_id": "JUMBO-0001",
+      "address_state": "CA",
+      "property_type": "single_family",
+      "loan_amount": 1500000.0,
+      "appraised_value": 2500000.0,
+      "fico": 790,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 1000000.0
+    },
+    {
+      "result_id": "000002#JUMBO-0002",
+      "property_id": "JUMBO-0002",
+      "address_state": "NY",
+      "property_type": "multi_family",
+      "loan_amount": 4250000.0,
+      "appraised_value": 5000000.0,
+      "fico": 640,
+      "ltv": 85.0,
+      "risk_score": 110,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 750000.0
+    },
+    {
+      "result_id": "000003#JUMBO-0003",
+      "property_id": "JUMBO-0003",
+      "address_state": "WA",
+      "property_type": "condo",
+      "loan_amount": 1620000.0,
+      "appraised_value": 1800000.0,
+      "fico": 720,
+      "ltv": 90.0,
+      "risk_score": 75,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 180000.0
+    },
+    {
+      "result_id": "000004#JUMBO-0004",
+      "property_id": "JUMBO-0004",
+      "address_state": "MA",
+      "property_type": "townhome",
+      "loan_amount": 700000.0,
+      "appraised_value": 1400000.0,
+      "fico": 660,
+      "ltv": 50.0,
+      "risk_score": 25,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 700000.0
+    }
+  ]
+}

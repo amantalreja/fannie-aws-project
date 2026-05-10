@@ -1,0 +1,6 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+REG-0001,NY,condo,600000.0,360000.0,780,60.0,0,Normal,Within simple thresholds,240000.0
+REG-0002,TX,single_family,450000.0,337500.0,710,75.0,50,Normal,Within simple thresholds,112500.0
+REG-0003,GA,townhome,300000.0,255000.0,640,85.0,110,High Risk,High LTV and low FICO,45000.0
+REG-0004,CA,multi_family,1200000.0,1020000.0,700,85.0,75,Elevated,High LTV,180000.0
+REG-0005,OH,single_family,220000.0,110000.0,590,50.0,55,Elevated,Low FICO,110000.0

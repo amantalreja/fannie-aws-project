@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 4,
+    "total_loan_amount": 1475000.0,
+    "total_appraised_value": 1350000.0,
+    "average_risk_score": 107.5,
+    "high_risk_count": 2,
+    "counts_by_risk_flag": {
+      "Elevated": 2,
+      "High Risk": 2
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "NV",
+        "count": 2,
+        "total_loan_amount": 605000.0,
+        "average_risk_score": 107.5
+      },
+      {
+        "address_state": "IL",
+        "count": 2,
+        "total_loan_amount": 870000.0,
+        "average_risk_score": 107.5
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "multi_family",
+        "count": 1,
+        "total_loan_amount": 660000.0,
+        "average_risk_score": 135.0
+      },
+      {
+        "property_type": "townhome",
+        "count": 1,
+        "total_loan_amount": 275000.0,
+        "average_risk_score": 125.0
+      },
+      {
+        "property_type": "single_family",
+        "count": 1,
+        "total_loan_amount": 330000.0,
+        "average_risk_score": 90.0
+      },
+      {
+        "property_type": "condo",
+        "count": 1,
+        "total_loan_amount": 210000.0,
+        "average_risk_score": 80.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "NEG-0004",
+        "address_state": "IL",
+        "property_type": "multi_family",
+        "risk_score": 135,
+        "risk_flag": "High Risk",
+        "ltv": 110.0,
+        "fico": 590
+      },
+      {
+        "property_id": "NEG-0002",
+        "address_state": "NV",
+        "property_type": "townhome",
+        "risk_score": 125,
+        "risk_flag": "High Risk",
+        "ltv": 110.0,
+        "fico": 630
+      },
+      {
+        "property_id": "NEG-0001",
+        "address_state": "NV",
+        "property_type": "single_family",
+        "risk_score": 90,
+        "risk_flag": "Elevated",
+        "ltv": 110.0,
+        "fico": 700
+      },
+      {
+        "property_id": "NEG-0003",
+        "address_state": "IL",
+        "property_type": "condo",
+        "risk_score": 80,
+        "risk_flag": "Elevated",
+        "ltv": 105.0,
+        "fico": 760
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#NEG-0001",
+      "property_id": "NEG-0001",
+      "address_state": "NV",
+      "property_type": "single_family",
+      "loan_amount": 330000.0,
+      "appraised_value": 300000.0,
+      "fico": 700,
+      "ltv": 110.0,
+      "risk_score": 90,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 0.0
+    },
+    {
+      "result_id": "000002#NEG-0002",
+      "property_id": "NEG-0002",
+      "address_state": "NV",
+      "property_type": "townhome",
+      "loan_amount": 275000.0,
+      "appraised_value": 250000.0,
+      "fico": 630,
+      "ltv": 110.0,
+      "risk_score": 125,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 0.0
+    },
+    {
+      "result_id": "000003#NEG-0003",
+      "property_id": "NEG-0003",
+      "address_state": "IL",
+      "property_type": "condo",
+      "loan_amount": 210000.0,
+      "appraised_value": 200000.0,
+      "fico": 760,
+      "ltv": 105.0,
+      "risk_score": 80,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 0.0
+    },
+    {
+      "result_id": "000004#NEG-0004",
+      "property_id": "NEG-0004",
+      "address_state": "IL",
+      "property_type": "multi_family",
+      "loan_amount": 660000.0,
+      "appraised_value": 600000.0,
+      "fico": 590,
+      "ltv": 110.0,
+      "risk_score": 135,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 0.0
+    }
+  ]
+}

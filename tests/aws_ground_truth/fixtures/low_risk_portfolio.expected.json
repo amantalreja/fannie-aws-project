@@ -1,0 +1,156 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 4,
+    "total_loan_amount": 776000.0,
+    "total_appraised_value": 1335000.0,
+    "average_risk_score": 0.0,
+    "high_risk_count": 0,
+    "counts_by_risk_flag": {
+      "Normal": 4
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "IA",
+        "count": 1,
+        "total_loan_amount": 125000.0,
+        "average_risk_score": 0.0
+      },
+      {
+        "address_state": "NE",
+        "count": 1,
+        "total_loan_amount": 186000.0,
+        "average_risk_score": 0.0
+      },
+      {
+        "address_state": "UT",
+        "count": 1,
+        "total_loan_amount": 240000.0,
+        "average_risk_score": 0.0
+      },
+      {
+        "address_state": "NC",
+        "count": 1,
+        "total_loan_amount": 225000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "single_family",
+        "count": 2,
+        "total_loan_amount": 350000.0,
+        "average_risk_score": 0.0
+      },
+      {
+        "property_type": "townhome",
+        "count": 1,
+        "total_loan_amount": 186000.0,
+        "average_risk_score": 0.0
+      },
+      {
+        "property_type": "condo",
+        "count": 1,
+        "total_loan_amount": 240000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "LOW-0001",
+        "address_state": "IA",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 50.0,
+        "fico": 810
+      },
+      {
+        "property_id": "LOW-0002",
+        "address_state": "NE",
+        "property_type": "townhome",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 760
+      },
+      {
+        "property_id": "LOW-0003",
+        "address_state": "UT",
+        "property_type": "condo",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 750
+      },
+      {
+        "property_id": "LOW-0004",
+        "address_state": "NC",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 820
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#LOW-0001",
+      "property_id": "LOW-0001",
+      "address_state": "IA",
+      "property_type": "single_family",
+      "loan_amount": 125000.0,
+      "appraised_value": 250000.0,
+      "fico": 810,
+      "ltv": 50.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 125000.0
+    },
+    {
+      "result_id": "000002#LOW-0002",
+      "property_id": "LOW-0002",
+      "address_state": "NE",
+      "property_type": "townhome",
+      "loan_amount": 186000.0,
+      "appraised_value": 310000.0,
+      "fico": 760,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 124000.0
+    },
+    {
+      "result_id": "000003#LOW-0003",
+      "property_id": "LOW-0003",
+      "address_state": "UT",
+      "property_type": "condo",
+      "loan_amount": 240000.0,
+      "appraised_value": 400000.0,
+      "fico": 750,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 160000.0
+    },
+    {
+      "result_id": "000004#LOW-0004",
+      "property_id": "LOW-0004",
+      "address_state": "NC",
+      "property_type": "single_family",
+      "loan_amount": 225000.0,
+      "appraised_value": 375000.0,
+      "fico": 820,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 150000.0
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 8,
+    "total_loan_amount": 600040.0,
+    "total_appraised_value": 800000.0,
+    "average_risk_score": 41.25,
+    "high_risk_count": 0,
+    "counts_by_risk_flag": {
+      "Normal": 5,
+      "Elevated": 3
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "CO",
+        "count": 8,
+        "total_loan_amount": 600040.0,
+        "average_risk_score": 41.25
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "condo",
+        "count": 8,
+        "total_loan_amount": 600040.0,
+        "average_risk_score": 41.25
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "LTV-9001",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 80,
+        "risk_flag": "Elevated",
+        "ltv": 90.01,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-8001",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 65,
+        "risk_flag": "Elevated",
+        "ltv": 80.01,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-9000",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 65,
+        "risk_flag": "Elevated",
+        "ltv": 90.0,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-7001",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 40,
+        "risk_flag": "Normal",
+        "ltv": 70.01,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-8000",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 40,
+        "risk_flag": "Normal",
+        "ltv": 80.0,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-6001",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 20,
+        "risk_flag": "Normal",
+        "ltv": 60.01,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-7000",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 20,
+        "risk_flag": "Normal",
+        "ltv": 70.0,
+        "fico": 760
+      },
+      {
+        "property_id": "LTV-6000",
+        "address_state": "CO",
+        "property_type": "condo",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 60.0,
+        "fico": 760
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#LTV-6000",
+      "property_id": "LTV-6000",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 60000.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 60.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 40000.0
+    },
+    {
+      "result_id": "000002#LTV-6001",
+      "property_id": "LTV-6001",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 60010.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 60.01,
+      "risk_score": 20,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 39990.0
+    },
+    {
+      "result_id": "000003#LTV-7000",
+      "property_id": "LTV-7000",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 70000.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 70.0,
+      "risk_score": 20,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 30000.0
+    },
+    {
+      "result_id": "000004#LTV-7001",
+      "property_id": "LTV-7001",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 70010.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 70.01,
+      "risk_score": 40,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 29990.0
+    },
+    {
+      "result_id": "000005#LTV-8000",
+      "property_id": "LTV-8000",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 80000.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 80.0,
+      "risk_score": 40,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 20000.0
+    },
+    {
+      "result_id": "000006#LTV-8001",
+      "property_id": "LTV-8001",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 80010.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 80.01,
+      "risk_score": 65,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 19990.0
+    },
+    {
+      "result_id": "000007#LTV-9000",
+      "property_id": "LTV-9000",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 90000.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 90.0,
+      "risk_score": 65,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 10000.0
+    },
+    {
+      "result_id": "000008#LTV-9001",
+      "property_id": "LTV-9001",
+      "address_state": "CO",
+      "property_type": "condo",
+      "loan_amount": 90010.0,
+      "appraised_value": 100000.0,
+      "fico": 760,
+      "ltv": 90.01,
+      "risk_score": 80,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 9990.0
+    }
+  ]
+}

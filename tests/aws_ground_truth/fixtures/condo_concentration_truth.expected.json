@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 5,
+    "total_loan_amount": 1760000.0,
+    "total_appraised_value": 2500000.0,
+    "average_risk_score": 58.0,
+    "high_risk_count": 1,
+    "counts_by_risk_flag": {
+      "Normal": 2,
+      "Elevated": 2,
+      "High Risk": 1
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "FL",
+        "count": 5,
+        "total_loan_amount": 1760000.0,
+        "average_risk_score": 58.0
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "condo",
+        "count": 5,
+        "total_loan_amount": 1760000.0,
+        "average_risk_score": 58.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "CONDO-0003",
+        "address_state": "FL",
+        "property_type": "condo",
+        "risk_score": 125,
+        "risk_flag": "High Risk",
+        "ltv": 91.0,
+        "fico": 640
+      },
+      {
+        "property_id": "CONDO-0002",
+        "address_state": "FL",
+        "property_type": "condo",
+        "risk_score": 90,
+        "risk_flag": "Elevated",
+        "ltv": 81.0,
+        "fico": 660
+      },
+      {
+        "property_id": "CONDO-0005",
+        "address_state": "FL",
+        "property_type": "condo",
+        "risk_score": 45,
+        "risk_flag": "Elevated",
+        "ltv": 60.0,
+        "fico": 610
+      },
+      {
+        "property_id": "CONDO-0004",
+        "address_state": "FL",
+        "property_type": "condo",
+        "risk_score": 30,
+        "risk_flag": "Normal",
+        "ltv": 70.0,
+        "fico": 720
+      },
+      {
+        "property_id": "CONDO-0001",
+        "address_state": "FL",
+        "property_type": "condo",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 50.0,
+        "fico": 780
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#CONDO-0001",
+      "property_id": "CONDO-0001",
+      "address_state": "FL",
+      "property_type": "condo",
+      "loan_amount": 250000.0,
+      "appraised_value": 500000.0,
+      "fico": 780,
+      "ltv": 50.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 250000.0
+    },
+    {
+      "result_id": "000002#CONDO-0002",
+      "property_id": "CONDO-0002",
+      "address_state": "FL",
+      "property_type": "condo",
+      "loan_amount": 405000.0,
+      "appraised_value": 500000.0,
+      "fico": 660,
+      "ltv": 81.0,
+      "risk_score": 90,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 95000.0
+    },
+    {
+      "result_id": "000003#CONDO-0003",
+      "property_id": "CONDO-0003",
+      "address_state": "FL",
+      "property_type": "condo",
+      "loan_amount": 455000.0,
+      "appraised_value": 500000.0,
+      "fico": 640,
+      "ltv": 91.0,
+      "risk_score": 125,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 45000.0
+    },
+    {
+      "result_id": "000004#CONDO-0004",
+      "property_id": "CONDO-0004",
+      "address_state": "FL",
+      "property_type": "condo",
+      "loan_amount": 350000.0,
+      "appraised_value": 500000.0,
+      "fico": 720,
+      "ltv": 70.0,
+      "risk_score": 30,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 150000.0
+    },
+    {
+      "result_id": "000005#CONDO-0005",
+      "property_id": "CONDO-0005",
+      "address_state": "FL",
+      "property_type": "condo",
+      "loan_amount": 300000.0,
+      "appraised_value": 500000.0,
+      "fico": 610,
+      "ltv": 60.0,
+      "risk_score": 45,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 200000.0
+    }
+  ]
+}

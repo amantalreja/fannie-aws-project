@@ -1,0 +1,5 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+NEG-0001,NV,single_family,300000,330000,700
+NEG-0002,NV,townhome,250000,275000,630
+NEG-0003,IL,condo,200000,210000,760
+NEG-0004,IL,multi_family,600000,660000,590

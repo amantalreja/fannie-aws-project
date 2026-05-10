@@ -1,0 +1,4 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+ZERO-0001,AZ,single_family,0,125000,780
+ZERO-0002,AZ,condo,0,0,640
+ZERO-0003,NM,townhome,0,50000,590

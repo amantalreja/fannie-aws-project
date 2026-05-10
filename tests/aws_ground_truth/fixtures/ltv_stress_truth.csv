@@ -1,0 +1,9 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+LTV-6000,CO,condo,100000,60000,760
+LTV-6001,CO,condo,100000,60010,760
+LTV-7000,CO,condo,100000,70000,760
+LTV-7001,CO,condo,100000,70010,760
+LTV-8000,CO,condo,100000,80000,760
+LTV-8001,CO,condo,100000,80010,760
+LTV-9000,CO,condo,100000,90000,760
+LTV-9001,CO,condo,100000,90010,760

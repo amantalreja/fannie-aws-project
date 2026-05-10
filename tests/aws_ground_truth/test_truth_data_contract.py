@@ -10,7 +10,20 @@ import json
 import pytest
 
 
-SUCCESS_CASE_NAMES = ["baseline_truth", "threshold_edges"]
+SUCCESS_CASE_NAMES = [
+    "baseline_truth",
+    "threshold_edges",
+    "regional_mix_truth",
+    "low_risk_portfolio",
+    "fico_stress_truth",
+    "ltv_stress_truth",
+    "zero_appraisal_truth",
+    "jumbo_balances_truth",
+    "condo_concentration_truth",
+    "negative_equity_truth",
+    "multi_state_rollup_truth",
+    "top_ten_risk_truth",
+]
 FAILURE_CASE_NAMES = ["missing_columns"]
 
 

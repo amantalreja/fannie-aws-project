@@ -1,0 +1,7 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+ROLL-0001,OR,single_family,400000.0,240000.0,760,60.0,0,Normal,Within simple thresholds,160000.0
+ROLL-0002,OR,townhome,400000.0,340000.0,640,85.0,110,High Risk,High LTV and low FICO,60000.0
+ROLL-0003,ID,single_family,350000.0,210000.0,780,60.0,0,Normal,Within simple thresholds,140000.0
+ROLL-0004,ID,condo,350000.0,315000.0,650,90.0,90,Elevated,High LTV,35000.0
+ROLL-0005,MT,multi_family,500000.0,455000.0,620,91.0,125,High Risk,High LTV and low FICO,45000.0
+ROLL-0006,MT,single_family,500000.0,250000.0,700,50.0,10,Normal,Within simple thresholds,250000.0

@@ -1,0 +1,9 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,ltv,risk_score,risk_flag,driver_reason,estimated_equity
+LTV-6000,CO,condo,100000.0,60000.0,760,60.0,0,Normal,Within simple thresholds,40000.0
+LTV-6001,CO,condo,100000.0,60010.0,760,60.01,20,Normal,Within simple thresholds,39990.0
+LTV-7000,CO,condo,100000.0,70000.0,760,70.0,20,Normal,Within simple thresholds,30000.0
+LTV-7001,CO,condo,100000.0,70010.0,760,70.01,40,Normal,Within simple thresholds,29990.0
+LTV-8000,CO,condo,100000.0,80000.0,760,80.0,40,Normal,Within simple thresholds,20000.0
+LTV-8001,CO,condo,100000.0,80010.0,760,80.01,65,Elevated,High LTV,19990.0
+LTV-9000,CO,condo,100000.0,90000.0,760,90.0,65,Elevated,High LTV,10000.0
+LTV-9001,CO,condo,100000.0,90010.0,760,90.01,80,Elevated,High LTV,9990.0

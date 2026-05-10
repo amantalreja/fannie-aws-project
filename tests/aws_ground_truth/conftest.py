@@ -198,6 +198,16 @@ def truth_success_cases() -> List[Dict[str, Any]]:
     return [
         _load_truth_case("baseline_truth"),
         _load_truth_case("threshold_edges"),
+        _load_truth_case("regional_mix_truth"),
+        _load_truth_case("low_risk_portfolio"),
+        _load_truth_case("fico_stress_truth"),
+        _load_truth_case("ltv_stress_truth"),
+        _load_truth_case("zero_appraisal_truth"),
+        _load_truth_case("jumbo_balances_truth"),
+        _load_truth_case("condo_concentration_truth"),
+        _load_truth_case("negative_equity_truth"),
+        _load_truth_case("multi_state_rollup_truth"),
+        _load_truth_case("top_ten_risk_truth"),
     ]
 
 

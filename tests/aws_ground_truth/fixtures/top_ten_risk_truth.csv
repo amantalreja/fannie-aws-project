@@ -1,0 +1,13 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+TOP-0001,CA,multi_family,100000,95000,580
+TOP-0002,CA,multi_family,100000,91000,599
+TOP-0003,NV,condo,100000,89000,610
+TOP-0004,NV,condo,100000,85000,640
+TOP-0005,AZ,single_family,100000,81000,620
+TOP-0006,AZ,single_family,100000,82000,660
+TOP-0007,TX,townhome,100000,75000,590
+TOP-0008,TX,townhome,100000,70000,649
+TOP-0009,FL,condo,100000,65000,620
+TOP-0010,FL,condo,100000,60000,599
+TOP-0011,GA,single_family,100000,55000,700
+TOP-0012,GA,single_family,100000,50000,760
