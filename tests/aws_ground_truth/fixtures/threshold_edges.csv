@@ -1,0 +1,6 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+EDGE-590,WA,single_family,100000,59000,800
+EDGE-800,WA,condo,100000,80000,649
+EDGE-810,NV,condo,100000,81000,650
+EDGE-500,NV,townhome,200000,100000,650
+EDGE-910,AZ,multi_family,100000,91000,599

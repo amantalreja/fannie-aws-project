@@ -1,0 +1,123 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 3,
+    "total_loan_amount": 1565000.0,
+    "total_appraised_value": 1850000.0,
+    "average_risk_score": 80.0,
+    "high_risk_count": 1,
+    "counts_by_risk_flag": {
+      "Normal": 1,
+      "High Risk": 1,
+      "Elevated": 1
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "CA",
+        "count": 1,
+        "total_loan_amount": 850000.0,
+        "average_risk_score": 110.0
+      },
+      {
+        "address_state": "FL",
+        "count": 1,
+        "total_loan_amount": 315000.0,
+        "average_risk_score": 90.0
+      },
+      {
+        "address_state": "TX",
+        "count": 1,
+        "total_loan_amount": 400000.0,
+        "average_risk_score": 40.0
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "multi_family",
+        "count": 1,
+        "total_loan_amount": 850000.0,
+        "average_risk_score": 110.0
+      },
+      {
+        "property_type": "single_family",
+        "count": 2,
+        "total_loan_amount": 715000.0,
+        "average_risk_score": 65.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "TEST-0002",
+        "address_state": "CA",
+        "property_type": "multi_family",
+        "risk_score": 110,
+        "risk_flag": "High Risk",
+        "ltv": 85.0,
+        "fico": 620
+      },
+      {
+        "property_id": "TEST-0003",
+        "address_state": "FL",
+        "property_type": "single_family",
+        "risk_score": 90,
+        "risk_flag": "Elevated",
+        "ltv": 90.0,
+        "fico": 680
+      },
+      {
+        "property_id": "TEST-0001",
+        "address_state": "TX",
+        "property_type": "single_family",
+        "risk_score": 40,
+        "risk_flag": "Normal",
+        "ltv": 80.0,
+        "fico": 750
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#TEST-0001",
+      "property_id": "TEST-0001",
+      "address_state": "TX",
+      "property_type": "single_family",
+      "loan_amount": 400000.0,
+      "appraised_value": 500000.0,
+      "fico": 750,
+      "ltv": 80.0,
+      "risk_score": 40,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 100000.0
+    },
+    {
+      "result_id": "000002#TEST-0002",
+      "property_id": "TEST-0002",
+      "address_state": "CA",
+      "property_type": "multi_family",
+      "loan_amount": 850000.0,
+      "appraised_value": 1000000.0,
+      "fico": 620,
+      "ltv": 85.0,
+      "risk_score": 110,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 150000.0
+    },
+    {
+      "result_id": "000003#TEST-0003",
+      "property_id": "TEST-0003",
+      "address_state": "FL",
+      "property_type": "single_family",
+      "loan_amount": 315000.0,
+      "appraised_value": 350000.0,
+      "fico": 680,
+      "ltv": 90.0,
+      "risk_score": 90,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 35000.0
+    }
+  ]
+}

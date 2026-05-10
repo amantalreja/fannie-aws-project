@@ -1,0 +1,4 @@
+{
+  "status": "FAILED",
+  "error_contains": "Input file missing required columns"
+}

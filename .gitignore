@@ -7,6 +7,10 @@ __pycache__
 *.egg-info
 .DS_Store
 local_backend_data
+AWSCLIV2.pkg
+.coverage
+htmlcov
+test_results.log
 
 # CDK asset staging directory
 .cdk.staging

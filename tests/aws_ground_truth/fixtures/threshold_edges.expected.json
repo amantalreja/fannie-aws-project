@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "job_id": "__JOB_ID__",
+    "scenario_id": "simple-baseline",
+    "total_records": 5,
+    "total_loan_amount": 411000.0,
+    "total_appraised_value": 600000.0,
+    "average_risk_score": 67.0,
+    "high_risk_count": 1,
+    "counts_by_risk_flag": {
+      "Normal": 2,
+      "Elevated": 2,
+      "High Risk": 1
+    },
+    "rollups_by_state": [
+      {
+        "address_state": "AZ",
+        "count": 1,
+        "total_loan_amount": 91000.0,
+        "average_risk_score": 135.0
+      },
+      {
+        "address_state": "NV",
+        "count": 2,
+        "total_loan_amount": 181000.0,
+        "average_risk_score": 57.5
+      },
+      {
+        "address_state": "WA",
+        "count": 2,
+        "total_loan_amount": 139000.0,
+        "average_risk_score": 42.5
+      }
+    ],
+    "rollups_by_property_type": [
+      {
+        "property_type": "multi_family",
+        "count": 1,
+        "total_loan_amount": 91000.0,
+        "average_risk_score": 135.0
+      },
+      {
+        "property_type": "condo",
+        "count": 2,
+        "total_loan_amount": 161000.0,
+        "average_risk_score": 87.5
+      },
+      {
+        "property_type": "townhome",
+        "count": 1,
+        "total_loan_amount": 100000.0,
+        "average_risk_score": 25.0
+      },
+      {
+        "property_type": "single_family",
+        "count": 1,
+        "total_loan_amount": 59000.0,
+        "average_risk_score": 0.0
+      }
+    ],
+    "top_high_risk_properties": [
+      {
+        "property_id": "EDGE-910",
+        "address_state": "AZ",
+        "property_type": "multi_family",
+        "risk_score": 135,
+        "risk_flag": "High Risk",
+        "ltv": 91.0,
+        "fico": 599
+      },
+      {
+        "property_id": "EDGE-810",
+        "address_state": "NV",
+        "property_type": "condo",
+        "risk_score": 90,
+        "risk_flag": "Elevated",
+        "ltv": 81.0,
+        "fico": 650
+      },
+      {
+        "property_id": "EDGE-800",
+        "address_state": "WA",
+        "property_type": "condo",
+        "risk_score": 85,
+        "risk_flag": "Elevated",
+        "ltv": 80.0,
+        "fico": 649
+      },
+      {
+        "property_id": "EDGE-500",
+        "address_state": "NV",
+        "property_type": "townhome",
+        "risk_score": 25,
+        "risk_flag": "Normal",
+        "ltv": 50.0,
+        "fico": 650
+      },
+      {
+        "property_id": "EDGE-590",
+        "address_state": "WA",
+        "property_type": "single_family",
+        "risk_score": 0,
+        "risk_flag": "Normal",
+        "ltv": 59.0,
+        "fico": 800
+      }
+    ]
+  },
+  "results": [
+    {
+      "result_id": "000001#EDGE-590",
+      "property_id": "EDGE-590",
+      "address_state": "WA",
+      "property_type": "single_family",
+      "loan_amount": 59000.0,
+      "appraised_value": 100000.0,
+      "fico": 800,
+      "ltv": 59.0,
+      "risk_score": 0,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 41000.0
+    },
+    {
+      "result_id": "000002#EDGE-800",
+      "property_id": "EDGE-800",
+      "address_state": "WA",
+      "property_type": "condo",
+      "loan_amount": 80000.0,
+      "appraised_value": 100000.0,
+      "fico": 649,
+      "ltv": 80.0,
+      "risk_score": 85,
+      "risk_flag": "Elevated",
+      "driver_reason": "Low FICO",
+      "estimated_equity": 20000.0
+    },
+    {
+      "result_id": "000003#EDGE-810",
+      "property_id": "EDGE-810",
+      "address_state": "NV",
+      "property_type": "condo",
+      "loan_amount": 81000.0,
+      "appraised_value": 100000.0,
+      "fico": 650,
+      "ltv": 81.0,
+      "risk_score": 90,
+      "risk_flag": "Elevated",
+      "driver_reason": "High LTV",
+      "estimated_equity": 19000.0
+    },
+    {
+      "result_id": "000004#EDGE-500",
+      "property_id": "EDGE-500",
+      "address_state": "NV",
+      "property_type": "townhome",
+      "loan_amount": 100000.0,
+      "appraised_value": 200000.0,
+      "fico": 650,
+      "ltv": 50.0,
+      "risk_score": 25,
+      "risk_flag": "Normal",
+      "driver_reason": "Within simple thresholds",
+      "estimated_equity": 100000.0
+    },
+    {
+      "result_id": "000005#EDGE-910",
+      "property_id": "EDGE-910",
+      "address_state": "AZ",
+      "property_type": "multi_family",
+      "loan_amount": 91000.0,
+      "appraised_value": 100000.0,
+      "fico": 599,
+      "ltv": 91.0,
+      "risk_score": 135,
+      "risk_flag": "High Risk",
+      "driver_reason": "High LTV and low FICO",
+      "estimated_equity": 9000.0
+    }
+  ]
+}

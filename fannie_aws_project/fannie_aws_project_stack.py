@@ -25,6 +25,19 @@ class FannieAwsProjectStack(Stack):
             "InputDataBucket",
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
+            versioned=True,
+            encryption=s3.BucketEncryption.S3_MANAGED,
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            enforce_ssl=True,
+            lifecycle_rules=[
+                s3.LifecycleRule(
+                    id="ExpireUploadsAfter30Days",
+                    enabled=True,
+                    expiration=Duration.days(30),
+                    abort_incomplete_multipart_upload_after=Duration.days(7),
+                    noncurrent_version_expiration=Duration.days(30),
+                )
+            ],
             cors=[
                 s3.CorsRule(
                     allowed_methods=[
@@ -47,6 +60,10 @@ class FannieAwsProjectStack(Stack):
             "OutputAnalyticsBucket",
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
+            versioned=True,
+            encryption=s3.BucketEncryption.S3_MANAGED,
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            enforce_ssl=True,
             cors=[
                 s3.CorsRule(
                     allowed_methods=[
@@ -72,6 +89,22 @@ class FannieAwsProjectStack(Stack):
             ),
             billing_mode=dynamodb.BillingMode.PAY_PER_REQUEST,
             removal_policy=RemovalPolicy.DESTROY,
+            point_in_time_recovery=True,
+            time_to_live_attribute="expires_at",
+            stream=dynamodb.StreamViewType.NEW_AND_OLD_IMAGES,
+            encryption=dynamodb.TableEncryption.AWS_MANAGED,
+        )
+        risk_job_table.add_global_secondary_index(
+            index_name="created_at_index",
+            partition_key=dynamodb.Attribute(
+                name="status",
+                type=dynamodb.AttributeType.STRING,
+            ),
+            sort_key=dynamodb.Attribute(
+                name="created_at",
+                type=dynamodb.AttributeType.STRING,
+            ),
+            projection_type=dynamodb.ProjectionType.ALL,
         )
 
         result_index_table = dynamodb.Table(
@@ -87,6 +120,8 @@ class FannieAwsProjectStack(Stack):
             ),
             billing_mode=dynamodb.BillingMode.PAY_PER_REQUEST,
             removal_policy=RemovalPolicy.DESTROY,
+            point_in_time_recovery=True,
+            encryption=dynamodb.TableEncryption.AWS_MANAGED,
         )
 
         processing_dlq = sqs.Queue(
@@ -196,6 +231,7 @@ class FannieAwsProjectStack(Stack):
             handler="api_upload_init_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
             timeout=Duration.seconds(30),
+            memory_size=256,
             environment={
                 "INPUT_BUCKET_NAME": input_bucket.bucket_name,
                 "RISK_JOB_TABLE_NAME": risk_job_table.table_name,
@@ -209,6 +245,7 @@ class FannieAwsProjectStack(Stack):
             handler="api_scenarios_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
             timeout=Duration.seconds(15),
+            memory_size=256,
         )
 
         upload_file_lambda = _lambda.Function(
@@ -218,6 +255,7 @@ class FannieAwsProjectStack(Stack):
             handler="api_upload_file_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
             timeout=Duration.seconds(30),
+            memory_size=256,
             environment={
                 "RISK_JOB_TABLE_NAME": risk_job_table.table_name,
             },
@@ -230,6 +268,7 @@ class FannieAwsProjectStack(Stack):
             handler="api_start_job_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
             timeout=Duration.seconds(30),
+            memory_size=256,
             environment={
                 "RISK_JOB_TABLE_NAME": risk_job_table.table_name,
                 "PROCESSING_QUEUE_URL": processing_queue.queue_url,
@@ -243,6 +282,7 @@ class FannieAwsProjectStack(Stack):
             handler="api_jobs_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
             timeout=Duration.seconds(30),
+            memory_size=256,
             environment={
                 "RISK_JOB_TABLE_NAME": risk_job_table.table_name,
                 "RESULT_INDEX_TABLE_NAME": result_index_table.table_name,
@@ -255,7 +295,7 @@ class FannieAwsProjectStack(Stack):
             runtime=_lambda.Runtime.PYTHON_3_12,
             handler="worker_handler.lambda_handler",
             code=_lambda.Code.from_asset("lambda_code"),
-            timeout=Duration.minutes(2),
+            timeout=Duration.minutes(5),
             memory_size=512,
             environment={
                 "INPUT_BUCKET_NAME": input_bucket.bucket_name,
@@ -305,6 +345,12 @@ class FannieAwsProjectStack(Stack):
             self,
             "CollateralRiskApi",
             rest_api_name="Collateral Risk API",
+            cloud_watch_role=True,
+            deploy_options=apigateway.StageOptions(
+                logging_level=apigateway.MethodLoggingLevel.INFO,
+                tracing_enabled=True,
+                metrics_enabled=True,
+            ),
             default_cors_preflight_options=apigateway.CorsOptions(
                 allow_origins=apigateway.Cors.ALL_ORIGINS,
                 allow_methods=apigateway.Cors.ALL_METHODS,

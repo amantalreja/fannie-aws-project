@@ -24,6 +24,10 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+def ttl_epoch(days=30):
+    return int((datetime.now(timezone.utc).timestamp()) + (days * 24 * 60 * 60))
+
+
 def json_response(status_code, body):
     return {
         "statusCode": status_code,
@@ -100,6 +104,7 @@ def build_job_item(job_id, scenario_id, input_bucket, input_key, file_name):
         "file_name": file_name,
         "created_at": timestamp,
         "updated_at": timestamp,
+        "expires_at": ttl_epoch(),
     }
 
 

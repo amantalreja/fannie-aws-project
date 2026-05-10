@@ -1,0 +1,4 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+TEST-0001,TX,single_family,500000,400000,750
+TEST-0002,CA,multi_family,1000000,850000,620
+TEST-0003,FL,single_family,350000,315000,680
