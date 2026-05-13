@@ -1,0 +1,2 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico,unexpected
+BDD-EXTRA-1,TX,single_family,100000,50000,760,value

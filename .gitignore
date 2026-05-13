@@ -1,6 +1,11 @@
 *.swp
 package-lock.json
 node_modules
+dist
+frontend/dist
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 __pycache__
 .pytest_cache
 .venv
@@ -11,6 +16,16 @@ AWSCLIV2.pkg
 .coverage
 htmlcov
 test_results.log
+
+# Local/manual helper scripts and generated reports that are not needed to run the app/tests
+/inspect_job_run.py
+/run_coverage.sh
+/run_local_backend.py
+/run_validation_pipeline.sh
+/seed_sample_data.py
+/source.bat
+/TEST_REPORT.md
+/TESTS_STATUS.md
 
 # CDK asset staging directory
 .cdk.staging

@@ -3,8 +3,10 @@
   "private": true,
   "scripts": {
     "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:aws": "npm --prefix frontend run dev:aws",
     "frontend:prod": "npm --prefix frontend run build && npm --prefix frontend run preview",
     "frontend:install": "npm --prefix frontend install",
-    "backend:install": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt"
+    "backend:install": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt",
+    "backend:dev": ".venv/bin/python run_local_backend.py"
   }
 }

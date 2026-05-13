@@ -1,0 +1,2 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+BDD-LOG-1,TX,single_family,not-number,50000,760

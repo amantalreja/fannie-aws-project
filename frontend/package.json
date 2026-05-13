@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:aws": "vite --mode aws --port 5174",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest --run"

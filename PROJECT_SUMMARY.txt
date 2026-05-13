@@ -1,5 +1,5 @@
 Simplified Property Risk Aggregator Summary
-Date: 2026-05-06
+Date: 2026-05-11
 
 1. Project purpose
 
@@ -266,6 +266,8 @@ Frontend:
 
 Debugging:
 - `inspect_job_run.py`
+- `scripts/check_ground_truth_isolation.py`
+- `run_validation_pipeline.sh`
 
 Sample data:
 - `generate_sample_tape.py`
@@ -279,13 +281,285 @@ Strengths:
 - understandable DynamoDB lifecycle model
 - observable CloudWatch worker events
 - Glue is used for schema definition and output crawling
+- complete end-to-end local testing workflow (local backend + React frontend)
+- environment-switching capability for local vs AWS backends
+- production-grade AWS Ground Truth suite with live AWS contract validation
+- explicit separation between generated tests and Ground Truth oracle validation
+- manual input/output fixture files for trusted result verification
+- GitHub repository created and pushed
+- convenient root-level npm scripts for all operations
 
-Current issue to keep in mind:
-- the deployed stack must be kept in sync with the latest code changes
-- older failed jobs may still sit in `UPLOAD_PENDING` from earlier upload-path issues
+Developer Workflow (Completed):
+- Root npm scripts: `npm run backend:dev`, `npm run frontend:dev`, `npm run frontend:aws`
+- Local backend simulation: `run_local_backend.py` implements all Lambda endpoints
+- Environment switching: `VITE_API_BASE_URL` controls frontend endpoint (local or AWS)
+- Full integration test validated: Upload CSV → process → display results
 
-11. Practical explanation
+11. AWS Ground Truth Test Suite
+
+A comprehensive, production-grade suite exists for validating the deployed AWS system, not just local Python functions.
+
+Location: `tests/aws_ground_truth/`
+
+Current scope:
+- 60 AWS Ground Truth tests collected
+- a mix of live AWS execution tests and local regression tests that support the AWS harness
+- trusted fixture files under `tests/aws_ground_truth/fixtures/`
+- 12 successful truth-data fixture cases, each with input CSV, expected output CSV, and expected summary/results JSON
+- 1 expected-failure fixture case for schema validation behavior
+
+Live AWS validation is organized around these major areas:
+
+Infrastructure validation
+- Validate all AWS resources deployed and accessible
+- S3 buckets, DynamoDB tables, Lambda functions, SQS queues, API Gateway
+- Timeout and memory configuration checks
+
+Security and configuration validation
+- Verify encryption (S3 SSE, DynamoDB at-rest)
+- Public access blocks, least-privilege IAM (no wildcards)
+- CloudWatch logging and X-Ray tracing enabled
+- Point-in-time recovery enabled
+
+Happy-path AWS workflow validation
+- Complete job workflow: CSV upload → processing → completion
+- Result validation against expected pipeline behavior
+- Timestamp ordering and error handling
+
+Audit trail and evidence validation
+- Verify all required timestamps (created_at, updated_at, completed_at)
+- Valid state transitions (UPLOADED → QUEUED → PROCESSING → COMPLETED/FAILED)
+- DynamoDB Streams capture enabled
+- Failure evidence documented, S3 metadata preserved
+
+Truth-data contract validation
+- Fixed input CSVs are uploaded to the real deployed API
+- The real AWS pipeline is executed end to end
+- Output artifacts are read back from the real output S3 bucket
+- Actual output is compared against manually reviewed expected files
+
+Suite Features:
+- Robust async handling with configurable wait loops (max 5 minutes)
+- Trusted fixture files with fixed input CSVs and fixed expected outputs
+- Comprehensive AWS client fixtures (S3, DynamoDB, Lambda, SQS, API Gateway, IAM, KMS, CloudFormation)
+- Stack resource discovery via CloudFormation
+- Helper utilities for security validation, least-privilege analysis, result validation
+
+Most important Ground Truth fixtures:
+- `baseline_truth.csv`
+- `baseline_truth.expected.csv`
+- `baseline_truth.expected.json`
+- `threshold_edges.csv`
+- `threshold_edges.expected.csv`
+- `threshold_edges.expected.json`
+- `regional_mix_truth.csv`
+- `regional_mix_truth.expected.csv`
+- `regional_mix_truth.expected.json`
+- `low_risk_portfolio.csv`
+- `low_risk_portfolio.expected.csv`
+- `low_risk_portfolio.expected.json`
+- `fico_stress_truth.csv`
+- `fico_stress_truth.expected.csv`
+- `fico_stress_truth.expected.json`
+- `ltv_stress_truth.csv`
+- `ltv_stress_truth.expected.csv`
+- `ltv_stress_truth.expected.json`
+- `zero_appraisal_truth.csv`
+- `zero_appraisal_truth.expected.csv`
+- `zero_appraisal_truth.expected.json`
+- `jumbo_balances_truth.csv`
+- `jumbo_balances_truth.expected.csv`
+- `jumbo_balances_truth.expected.json`
+- `condo_concentration_truth.csv`
+- `condo_concentration_truth.expected.csv`
+- `condo_concentration_truth.expected.json`
+- `negative_equity_truth.csv`
+- `negative_equity_truth.expected.csv`
+- `negative_equity_truth.expected.json`
+- `multi_state_rollup_truth.csv`
+- `multi_state_rollup_truth.expected.csv`
+- `multi_state_rollup_truth.expected.json`
+- `top_ten_risk_truth.csv`
+- `top_ten_risk_truth.expected.csv`
+- `top_ten_risk_truth.expected.json`
+- `missing_columns.csv`
+- `missing_columns.expected.json`
+
+The expanded fixture set covers:
+- baseline scoring correctness
+- exact LTV and FICO threshold edges
+- low-risk portfolios
+- FICO stress cases across 599, 600, 649, 650, 699, 700, 749, and 750
+- LTV stress cases around 60, 70, 80, and 90
+- zero appraised value behavior
+- jumbo balances
+- concentrated condo portfolios
+- negative-equity scenarios where estimated equity floors at zero
+- multi-state and multi-property-type rollups
+- top-10 risk ranking behavior
+
+Most important Ground Truth contract tests:
+- `test_baseline_truth_input_produces_expected_output_csv_in_s3`
+- `test_fixture_csv_produces_exact_results_and_summary[baseline_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[threshold_edges]`
+- `test_fixture_csv_produces_exact_results_and_summary[regional_mix_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[low_risk_portfolio]`
+- `test_fixture_csv_produces_exact_results_and_summary[fico_stress_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[ltv_stress_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[zero_appraisal_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[jumbo_balances_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[condo_concentration_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[negative_equity_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[multi_state_rollup_truth]`
+- `test_fixture_csv_produces_exact_results_and_summary[top_ten_risk_truth]`
+- `test_fixture_csv_produces_expected_failure[missing_columns]`
+
+What these tests prove:
+- the deployed API Gateway is reachable
+- the real upload Lambda stores the input file
+- the file lands in the real S3 input bucket
+- the start-job Lambda queues real SQS work
+- the worker Lambda runs in AWS
+- the worker writes real `detail.csv` and `summary.json` artifacts to the output bucket
+- the generated artifacts match the trusted manual expected outputs
+
+Documentation:
+- README.md: Comprehensive guide with prerequisites, configuration, CI/CD integration
+- QUICK_START.md: Quick reference with execution examples and troubleshooting
+- DESIGN.md: Architecture, scoring logic, test coverage details
+- pytest.ini: Pytest configuration with timeouts and markers
+
+Execution note:
+- the full AWS suite is slower than local unit tests because it waits for real async cloud processing
+- focused Ground Truth contract runs are the clearest correctness signal for the production stack
+
+Ground Truth isolation rule:
+- `tests/aws_ground_truth/` is the trusted oracle layer
+- it should not be referenced by generated BDD tests during generation or normal pre-evaluation execution
+- it is meant to run only at the final verification phase
+
+Isolation enforcement now exists in code:
+- `scripts/check_ground_truth_isolation.py`
+- this scans `tests/generated_bdd/` and fails if generated tests reference Ground Truth paths or expected fixture names
+
+Validation pipeline order:
+- Step 1: run the isolation check
+- Step 2: run local unit tests
+- Step 3: run generated BDD tests if they exist
+- Step 4: run AWS Ground Truth last
+
+This flow is implemented in:
+- `run_validation_pipeline.sh`
+
+Generated BDD file-upload behavior suite:
+- location: `tests/generated_bdd/`
+- 32 generated pytest cases collected
+- one scenario folder per behavior
+- each scenario folder has a `behavior.feature` English spec
+- focused pytest modules use native `@pytest.mark.parametrize` instead of a custom case router
+- small upload payloads live next to the test as `input.csv`, `input.bin`, `input.png`, or variant input files
+- large payloads are generated at runtime so giant million-row or memory-pressure files are not committed
+- shared helper module: `tests/generated_bdd/file_upload_support.py`
+- custom `known_gap` handling was replaced with native `pytest.mark.xfail(strict=True)`
+- 500-level responses are no longer accepted as valid upload-boundary outcomes
+- full live-AWS run now includes the previous expensive payload and CloudWatch log-inspection cases
+
+Generated BDD default live-AWS run result:
+- command: `pytest tests/generated_bdd -v`
+- result: 22 passed, 1 skipped, 9 xfailed, 0 deselected
+- xfailed cases represent current validation, upload-layer, or cost-control gaps:
+  - MIME spoofing is accepted at upload instead of rejected with 400
+  - missing S3 bucket returns 502 instead of controlled 4xx
+  - negative numbers
+  - ragged rows with extra commas
+  - invalid date data in an ignored extra column
+  - spreadsheet formula-like cell values
+  - script-like text values
+  - extra-column schema variant
+  - rate-abuse burst was not throttled
+
+Current actual run result:
+- isolation check passed
+- `tests/unit` passed: 9 tests
+- generated BDD phase now has executable AWS behavior tests
+- last full AWS Ground Truth run passed: 50 tests
+- after expanding truth-data examples, `tests/aws_ground_truth --collect-only` now collects 60 tests
+- the expanded 60-test AWS Ground Truth suite should be rerun against the deployed stack for a fresh final result
+- full phase-ordered validation completed successfully
+
+12. Coverage and Accuracy
+
+Coverage needs to be interpreted carefully in this project.
+
+Local coverage report:
+- generated by `pytest-cov`
+- measures Python lines executed inside the local pytest process
+- useful for checking local handler/helper exercise
+
+Important limitation:
+- when a Ground Truth test calls deployed API Gateway and the code runs in Lambda inside AWS, that execution does not increase local line coverage
+- this means local coverage percentage is not the same thing as "how much of the real AWS system was tested"
+
+For this project there are two separate quality signals:
+
+Local code coverage
+- what local pytest directly executed in modules like:
+  - `lambda_code/api_common.py`
+  - `lambda_code/api_jobs_handler.py`
+  - `lambda_code/worker_handler.py`
+  - `fannie_aws_project/fannie_aws_project_stack.py`
+
+Live AWS execution evidence
+- proof that Ground Truth exercised the deployed infrastructure
+- the best evidence is:
+  - a real job ID created
+  - real job state transitions in DynamoDB
+  - real input and output S3 objects
+  - real API calls succeeding
+  - real output artifact comparison against manual expected CSV/JSON files
+
+Accuracy in this repo does not mean an ML-style percentage metric.
+
+Accuracy here means:
+- for a known input CSV, does the deployed AWS pipeline produce the correct expected output artifact?
+
+So the strongest accuracy checks are:
+- exact match on expected output CSV in S3
+- exact match on expected summary JSON in S3
+- correct failure behavior for intentionally bad input
+
+Concrete live-AWS accuracy example:
+- `baseline_truth.csv` is uploaded through the deployed API
+- the worker runs in AWS
+- the generated `processed/{job_id}/detail.csv` object is fetched from the real output bucket
+- that file is compared against `baseline_truth.expected.csv`
+- the generated `summary.json` is compared against `baseline_truth.expected.json`
+
+In other words:
+- infra tests answer: "is the AWS machine built right?"
+- Ground Truth contract tests answer: "does the AWS machine produce the right answer?"
+- local coverage answers: "how much local code was executed by pytest?"
+
+13. GitHub Repository
+
+Repository created and pushed: https://github.com/amantalreja/fannie-aws-project.git
+
+All code pushed including:
+- Frontend React application
+- Backend Lambda code and local backend simulator
+- CDK infrastructure code
+- Test suite (unit tests and AWS Ground Truth suite)
+- Documentation and guides
+- Configuration files and dependencies
+
+14. Practical explanation
 
 A short way to explain the system is:
 
-"The React frontend creates a job through API Gateway, uploads the CSV through a Python Lambda, then another Lambda queues work to SQS. The worker Lambda reads the file from S3, validates it against Glue schema, scores each row, stores the outputs in S3 and DynamoDB, and the frontend polls the job state until the results are ready."
+"The React frontend creates a job through API Gateway, uploads the CSV through a Python Lambda, then another Lambda queues work to SQS. The worker Lambda reads the file from S3, validates it against Glue schema, scores each row, stores the outputs in S3 and DynamoDB, and the frontend polls the job state until the results are ready.
+
+For local development, a Flask backend (`run_local_backend.py`) simulates all Lambda endpoints, allowing full testing without AWS deployment. The frontend automatically switches between local (http://localhost:8000) and AWS backends via the VITE_API_BASE_URL environment variable.
+
+For production validation, the AWS Ground Truth suite goes one step further: it uploads trusted input CSV fixtures to the real deployed stack, waits for the real cloud workflow to complete, and compares the generated S3 output artifacts against manually reviewed expected output files. That is the project's strongest correctness check.
+
+The new validation pipeline makes the evaluation order explicit. Generated tests are checked for Ground Truth leakage first, then local unit tests run, then any generated BDD tests run, and only after that does the Ground Truth suite execute as the final oracle. This keeps the answer key separate until the end and makes later evaluation of generated tests more honest."

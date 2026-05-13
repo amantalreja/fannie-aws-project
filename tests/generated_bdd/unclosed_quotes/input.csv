@@ -1,0 +1,3 @@
+property_id,address_state,property_type,appraised_value,loan_amount,fico
+BDD-QUOTE-1,TX,"single_family,100000,50000,760
+BDD-QUOTE-2,TX,single_family,100000,50000,760
